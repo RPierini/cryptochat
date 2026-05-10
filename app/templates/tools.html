@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoChat — Ferramentas</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="tools-shell">
+  <header class="topbar">
+    <span class="brand">🧰 CryptoChat — Ferramentas</span>
+    <div class="topbar-right">
+      <span id="tools-username" class="username-badge">Sem sessão ativa</span>
+    </div>
+  </header>
+
+  <main class="tools-layout">
+    <section class="tools-card">
+      <h3>📜 Certificados e Chaves</h3>
+
+      <div class="tools-block">
+        <h4>1. Gerar Par de Chaves</h4>
+        <p>Gera RSA-OAEP 2048 + ECDSA P-256 no navegador.</p>
+        <button id="btn-gen-keys">⚙️ Gerar Par de Chaves</button>
+        <div id="gen-keys-status" class="status-msg hidden"></div>
+      </div>
+
+      <div class="tools-block">
+        <h4>2. Solicitar Certificado à CA</h4>
+        <p>Carregue chaves_publicas.json para obter certificado assinado.</p>
+        <input id="cert-pubkey-file" type="file" accept=".json" />
+        <button id="btn-request-cert">📩 Solicitar Certificado</button>
+        <div id="cert-status" class="status-msg hidden"></div>
+      </div>
+
+      <div class="tools-block">
+        <h4>Certificado da CA</h4>
+        <pre id="ca-cert-display" class="code-block">Aguardando dados...</pre>
+      </div>
+    </section>
+
+    <section class="tools-card">
+      <div class="tools-card-header">
+        <h3>📡 Logs de Rede</h3>
+        <button id="btn-clear-logs" class="btn-secondary">🗑️ Limpar</button>
+      </div>
+      <div id="tools-log-entries" class="tools-log-area"></div>
+    </section>
+  </main>
+</div>
+
+<!-- Modal de downloads separados -->
+<div id="modal-download-keys" class="modal hidden">
+  <div class="modal-box">
+    <h3>⬇️ Download das Chaves</h3>
+    <p>Faça o download de cada arquivo separadamente:</p>
+    <div class="modal-actions modal-actions-col">
+      <button id="btn-download-pub">Baixar chaves_publicas.json</button>
+      <button id="btn-download-priv">Baixar chaves_privadas.json</button>
+    </div>
+    <div id="download-status" class="status-msg"></div>
+    <div class="modal-actions">
+      <button id="btn-download-close" class="btn-secondary">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="/static/js/crypto.js"></script>
+<script src="/static/js/tools.js"></script>
+</body>
+</html>

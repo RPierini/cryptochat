@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoChat</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<!-- ===== TELA DE LOGIN ===== -->
+<div id="screen-login" class="screen active">
+  <div class="login-box">
+    <h1>🔐 CryptoChat</h1>
+    <p class="subtitle">Oficina de Criptografia e Segurança da Informação</p>
+    <input id="login-username" type="text" maxlength="16" placeholder="Seu nome (até 16 caracteres)" autocomplete="off" />
+    <button id="btn-join">Entrar</button>
+    <div id="login-error" class="error-msg hidden"></div>
+  </div>
+</div>
+
+<!-- ===== TELA PRINCIPAL ===== -->
+<div id="screen-main" class="screen hidden">
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <span class="brand">🔐 CryptoChat</span>
+
+    <!-- Seletor de versão (RF3) -->
+    <div class="version-selector">
+      <span>Modo:</span>
+      <button class="version-btn active" data-version="1">V1 — Texto Claro</button>
+      <button class="version-btn" data-version="2">V2 — Simétrica (PSK)</button>
+      <button class="version-btn" data-version="3">V3 — PKI + Autenticação</button>
+    </div>
+
+    <div class="topbar-right">
+      <span id="header-username" class="username-badge"></span>
+      <button id="btn-tools" title="Abrir tela de ferramentas em nova aba">🧰 Ferramentas</button>
+      <button id="btn-logout" class="btn-danger">Sair</button>
+    </div>
+  </header>
+
+  <!-- Layout principal -->
+  <div class="main-layout">
+
+    <!-- Lista de usuários (RF1) -->
+    <aside class="sidebar">
+      <h3>Usuários Online</h3>
+      <ul id="user-list"></ul>
+    </aside>
+
+    <!-- Área de chat -->
+    <section class="chat-area" id="chat-area">
+      <div class="chat-placeholder">
+        <p>Selecione um usuário para iniciar uma conversa.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ===== MODAL: PSK (V2) ===== -->
+<div id="modal-psk" class="modal hidden">
+  <div class="modal-box">
+    <h3>🔑 Criptografia Simétrica — PSK</h3>
+    <p>Informe a senha pré-compartilhada (<em>Pre-Shared Key</em>) combinada com <strong id="psk-target"></strong>:</p>
+    <input id="psk-input" type="password" placeholder="Senha compartilhada" autocomplete="off" />
+    <div class="modal-actions">
+      <button id="btn-psk-ok">Confirmar</button>
+      <button id="btn-psk-cancel" class="btn-secondary">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL: Chaves V3 ===== -->
+<div id="modal-v3keys" class="modal hidden">
+  <div class="modal-box">
+    <h3>🏛️ Configuração Inicial da V3</h3>
+    <p>Antes de usar a V3, carregue os arquivos locais gerados na oficina:</p>
+    <label>Chave privada (<code>chaves_privadas.json</code>)</label>
+    <input id="v3-privkey-file" type="file" accept=".json" />
+    <label>Certificado (<code>certificado.json</code>)</label>
+    <input id="v3-cert-file" type="file" accept=".json" />
+    <div class="modal-actions">
+      <button id="btn-v3keys-ok">Configurar V3</button>
+      <button id="btn-v3keys-cancel" class="btn-secondary">Cancelar</button>
+    </div>
+    <div id="v3-key-error" class="error-msg hidden"></div>
+  </div>
+</div>
+
+<!-- ===== NOTIFICAÇÃO (RF7) ===== -->
+<div id="notification-bar" class="notification hidden"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="/static/js/crypto.js"></script>
+<script src="/static/js/handshake.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

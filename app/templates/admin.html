@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CryptoChat — Admin MitM</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body class="admin-body">
+
+<!-- ===== TELA DE LOGIN ADMIN ===== -->
+<div id="admin-login-screen" class="screen active">
+  <div class="login-box">
+    <h1>🛡️ Painel Admin — MitM</h1>
+    <p class="subtitle">Acesso exclusivo ao professor</p>
+    <input id="admin-password" type="password" placeholder="Senha de administrador" autocomplete="off" />
+    <button id="btn-admin-login">Entrar</button>
+    <div id="admin-login-error" class="error-msg hidden"></div>
+  </div>
+</div>
+
+<!-- ===== PAINEL PRINCIPAL ADMIN ===== -->
+<div id="admin-main-screen" class="screen hidden">
+  <header class="topbar admin-topbar">
+    <span class="brand">🛡️ CryptoChat Admin — MitM</span>
+    <span id="admin-connected-badge" class="badge-ok">● Conectado</span>
+  </header>
+
+  <div class="admin-layout">
+
+    <!-- Coluna esquerda: Usuários e Sessões -->
+    <div class="admin-left">
+      <section class="admin-panel">
+        <h3>👥 Usuários Online</h3>
+        <ul id="admin-user-list"></ul>
+      </section>
+
+      <section class="admin-panel">
+        <h3>🔗 Interceptar Conversa</h3>
+        <p>Selecione dois usuários da lista acima:</p>
+        <div class="intercept-form">
+          <select id="intercept-user-a"><option value="">—Usuário A—</option></select>
+          <select id="intercept-user-b"><option value="">—Usuário B—</option></select>
+          <button id="btn-toggle-intercept">Ativar Interceptação</button>
+        </div>
+        <div id="intercept-status-display" class="status-msg hidden"></div>
+      </section>
+
+      <section class="admin-panel">
+        <h3>📬 Mensagens Retidas</h3>
+        <div id="retained-messages"></div>
+      </section>
+    </div>
+
+    <!-- Coluna direita: Logs -->
+    <div class="admin-right">
+      <section class="admin-panel full-height">
+        <div class="panel-header-row">
+          <h3>📡 Log Global de Tráfego</h3>
+          <div class="log-filter">
+            <label>Filtrar:
+              <input id="log-filter-input" type="text" placeholder="username ou tipo..." />
+            </label>
+            <button id="btn-clear-admin-logs" class="btn-secondary">🗑️ Limpar</button>
+          </div>
+        </div>
+        <div id="admin-log-entries" class="log-area"></div>
+      </section>
+    </div>
+
+  </div>
+</div>
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>
